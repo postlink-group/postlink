@@ -83,8 +83,8 @@ fit <- plsurvreg(
 #> 
 #> SAMPLING FOR MODEL 'survMixBayes_weibull' NOW (CHAIN 1).
 #> Chain 1: 
-#> Chain 1: Gradient evaluation took 9.4e-05 seconds
-#> Chain 1: 1000 transitions using 10 leapfrog steps per transition would take 0.94 seconds.
+#> Chain 1: Gradient evaluation took 5.4e-05 seconds
+#> Chain 1: 1000 transitions using 10 leapfrog steps per transition would take 0.54 seconds.
 #> Chain 1: Adjust your expectations accordingly!
 #> Chain 1: 
 #> Chain 1: 
@@ -109,11 +109,11 @@ fit <- plsurvreg(
 #> Chain 1: Iteration: 180 / 200 [ 90%]  (Sampling)
 #> Chain 1: Iteration: 200 / 200 [100%]  (Sampling)
 #> Chain 1: 
-#> Chain 1:  Elapsed Time: 0.758 seconds (Warm-up)
-#> Chain 1:                0.621 seconds (Sampling)
-#> Chain 1:                1.379 seconds (Total)
+#> Chain 1:  Elapsed Time: 0.32 seconds (Warm-up)
+#> Chain 1:                0.246 seconds (Sampling)
+#> Chain 1:                0.566 seconds (Total)
 #> Chain 1: 
-#> Warning: The largest R-hat is 1.29, indicating chains have not mixed.
+#> Warning: The largest R-hat is 1.12, indicating chains have not mixed.
 #> Running the chains for more iterations may help. See
 #> https://mc-stan.org/misc/warnings.html#r-hat
 #> Warning: Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
@@ -127,7 +127,7 @@ fit <- plsurvreg(
 #>     ......................................................................................
 #>     . Method                         Time (sec)           Status                         . 
 #>     ......................................................................................
-#>     . ECR-ITERATIVE-1                0.141                Converged (3 iterations)       . 
+#>     . ECR-ITERATIVE-1                0.054                Converged (2 iterations)       . 
 #>     ......................................................................................
 #> 
 #>     Relabelling all methods according to method ECR-ITERATIVE-1 ... done!
@@ -142,40 +142,40 @@ fit <- plsurvreg(
 confint(fit, level = 0.95)
 #> $coef1
 #>            2.5%    97.5%
-#> [1,] -0.8068130 1.653006
-#> [2,]  0.1994716 1.328743
+#> [1,] -0.8731465 1.680202
+#> [2,]  0.1448815 1.532050
 #> 
 #> $coef2
 #>           2.5%     97.5%
-#> [1,] -4.283686 16.709770
-#> [2,] -4.259021  2.827521
+#> [1,] -1.513553 13.866146
+#> [2,] -1.607820  2.313577
 #> 
 #> $theta
 #>      2.5%     97.5% 
-#> 0.5291803 0.9961939 
+#> 0.5407113 0.9944990 
 #> 
 #> $shape1
 #>     2.5%    97.5% 
-#> 1.027643 1.587057 
+#> 1.054611 1.634464 
 #> 
 #> $shape2
-#>     2.5%    97.5% 
-#> 0.530436 5.450223 
+#>      2.5%     97.5% 
+#> 0.8690711 3.8992639 
 #> 
 #> $scale1
-#>      2.5%     97.5% 
-#> 0.4503692 4.7910704 
+#>     2.5%    97.5% 
+#> 0.477510 5.143441 
 #> 
 #> $scale2
 #>      2.5%     97.5% 
-#> 0.2595882 5.0272855 
+#> 0.2390245 5.0768778 
 #> 
 
 # Extract credible intervals specifically for the mixing weight
 confint(fit, parm = "theta", level = 0.90)
 #> $theta
 #>        5%       95% 
-#> 0.5478957 0.9950528 
+#> 0.5852732 0.9926110 
 #> 
 # }
 ```

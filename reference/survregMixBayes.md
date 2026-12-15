@@ -217,8 +217,8 @@ fit <- survregMixBayes(
 #> 
 #> SAMPLING FOR MODEL 'survMixBayes_weibull' NOW (CHAIN 1).
 #> Chain 1: 
-#> Chain 1: Gradient evaluation took 0.000116 seconds
-#> Chain 1: 1000 transitions using 10 leapfrog steps per transition would take 1.16 seconds.
+#> Chain 1: Gradient evaluation took 5.1e-05 seconds
+#> Chain 1: 1000 transitions using 10 leapfrog steps per transition would take 0.51 seconds.
 #> Chain 1: Adjust your expectations accordingly!
 #> Chain 1: 
 #> Chain 1: 
@@ -243,9 +243,9 @@ fit <- survregMixBayes(
 #> Chain 1: Iteration: 180 / 200 [ 90%]  (Sampling)
 #> Chain 1: Iteration: 200 / 200 [100%]  (Sampling)
 #> Chain 1: 
-#> Chain 1:  Elapsed Time: 0.196 seconds (Warm-up)
-#> Chain 1:                0.164 seconds (Sampling)
-#> Chain 1:                0.36 seconds (Total)
+#> Chain 1:  Elapsed Time: 0.074 seconds (Warm-up)
+#> Chain 1:                0.058 seconds (Sampling)
+#> Chain 1:                0.132 seconds (Total)
 #> Chain 1: 
 #> Warning: The largest R-hat is NA, indicating chains have not mixed.
 #> Running the chains for more iterations may help. See
@@ -256,12 +256,11 @@ fit <- survregMixBayes(
 #> Warning: Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
 #> Running the chains for more iterations may help. See
 #> https://mc-stan.org/misc/warnings.html#tail-ess
-#> Global label swap performed: label 2 dominates label 1.
 #> 
 #>     ......................................................................................
 #>     . Method                         Time (sec)           Status                         . 
 #>     ......................................................................................
-#>     . ECR-ITERATIVE-1                0.132                Converged (3 iterations)       . 
+#>     . ECR-ITERATIVE-1                0.044                Converged (2 iterations)       . 
 #>     ......................................................................................
 #> 
 #>     Relabelling all methods according to method ECR-ITERATIVE-1 ... done!
@@ -270,23 +269,23 @@ fit <- survregMixBayes(
 #>     Retrieve the 1 best clusterings: [...]$clusters
 #>     Retrieve the 1 CPU times: [...]$timings
 #>     Retrieve the 1 X 1 similarity matrix: [...]$similarity
-#>     Label switching finished. Total time: 0.1 seconds. 
+#>     Label switching finished. Total time: 0 seconds. 
 
 # 3. Inspect posterior summaries
 # (Label switching is handled automatically)
 cat("Component 1 (Correct Links):\n")
 #> Component 1 (Correct Links):
 print(colMeans(fit$estimates$coefficients))
-#> [1]  0.3850357 -0.3143901
+#> [1]  0.5707996 -0.7805450
 
 cat("Component 2 (Incorrect Links):\n")
 #> Component 2 (Incorrect Links):
 print(colMeans(fit$estimates$m.coefficients))
-#> [1]  0.1863782 -0.1949688
+#> [1] 0.09788310 0.07911686
 
 cat("Estimated probability of correct linkage:\n")
 #> Estimated probability of correct linkage:
 print(mean(fit$estimates$theta))
-#> [1] 0.7819845
+#> [1] 0.5503557
 # }
 ```

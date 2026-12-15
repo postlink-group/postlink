@@ -101,8 +101,8 @@ fit <- plsurvreg(
 #> 
 #> SAMPLING FOR MODEL 'survMixBayes_weibull' NOW (CHAIN 1).
 #> Chain 1: 
-#> Chain 1: Gradient evaluation took 0.00012 seconds
-#> Chain 1: 1000 transitions using 10 leapfrog steps per transition would take 1.2 seconds.
+#> Chain 1: Gradient evaluation took 4.9e-05 seconds
+#> Chain 1: 1000 transitions using 10 leapfrog steps per transition would take 0.49 seconds.
 #> Chain 1: Adjust your expectations accordingly!
 #> Chain 1: 
 #> Chain 1: 
@@ -127,11 +127,11 @@ fit <- plsurvreg(
 #> Chain 1: Iteration: 180 / 200 [ 90%]  (Sampling)
 #> Chain 1: Iteration: 200 / 200 [100%]  (Sampling)
 #> Chain 1: 
-#> Chain 1:  Elapsed Time: 0.76 seconds (Warm-up)
-#> Chain 1:                0.624 seconds (Sampling)
-#> Chain 1:                1.384 seconds (Total)
+#> Chain 1:  Elapsed Time: 0.292 seconds (Warm-up)
+#> Chain 1:                0.239 seconds (Sampling)
+#> Chain 1:                0.531 seconds (Total)
 #> Chain 1: 
-#> Warning: The largest R-hat is 1.29, indicating chains have not mixed.
+#> Warning: The largest R-hat is 1.12, indicating chains have not mixed.
 #> Running the chains for more iterations may help. See
 #> https://mc-stan.org/misc/warnings.html#r-hat
 #> Warning: Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
@@ -145,7 +145,7 @@ fit <- plsurvreg(
 #>     ......................................................................................
 #>     . Method                         Time (sec)           Status                         . 
 #>     ......................................................................................
-#>     . ECR-ITERATIVE-1                0.142                Converged (3 iterations)       . 
+#>     . ECR-ITERATIVE-1                0.049                Converged (2 iterations)       . 
 #>     ......................................................................................
 #> 
 #>     Relabelling all methods according to method ECR-ITERATIVE-1 ... done!
@@ -162,12 +162,12 @@ newdata <- stats::model.matrix(~ trt, data = data.frame(trt = c(0, 1)))
 # Predict posterior mean linear predictors for each latent component
 preds <- predict(fit, newdata = newdata, se.fit = TRUE, interval = "credible")
 print(preds$component1)
-#>         fit    se.fit       2.5 %   97.5 %
-#> 1 0.5544883 0.7120851 -0.80681297 1.653006
-#> 2 1.3198537 0.7283811  0.02394876 2.580739
+#>        fit    se.fit       2.5 %   97.5 %
+#> 1 0.441451 0.6716665 -0.87314649 1.680202
+#> 2 1.140246 0.6653106 -0.01955512 2.438865
 print(preds$component2)
-#>        fit   se.fit     2.5 %   97.5 %
-#> 1 2.369660 4.964630 -4.283686 16.70977
-#> 2 2.635022 4.544329 -3.762985 14.01066
+#>        fit   se.fit      2.5 %   97.5 %
+#> 1 1.231304 3.579501 -1.5135528 13.86615
+#> 2 1.838930 3.008271 -0.4699464 12.30470
 # }
 ```

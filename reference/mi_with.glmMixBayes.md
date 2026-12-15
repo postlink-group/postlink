@@ -107,8 +107,8 @@ fit <- plglm(
 #> 
 #> SAMPLING FOR MODEL 'glmMixBayes_gaussian' NOW (CHAIN 1).
 #> Chain 1: 
-#> Chain 1: Gradient evaluation took 5e-05 seconds
-#> Chain 1: 1000 transitions using 10 leapfrog steps per transition would take 0.5 seconds.
+#> Chain 1: Gradient evaluation took 3.3e-05 seconds
+#> Chain 1: 1000 transitions using 10 leapfrog steps per transition would take 0.33 seconds.
 #> Chain 1: Adjust your expectations accordingly!
 #> Chain 1: 
 #> Chain 1: 
@@ -133,9 +133,9 @@ fit <- plglm(
 #> Chain 1: Iteration: 180 / 200 [ 90%]  (Sampling)
 #> Chain 1: Iteration: 200 / 200 [100%]  (Sampling)
 #> Chain 1: 
-#> Chain 1:  Elapsed Time: 0.792 seconds (Warm-up)
-#> Chain 1:                0.952 seconds (Sampling)
-#> Chain 1:                1.744 seconds (Total)
+#> Chain 1:  Elapsed Time: 0.444 seconds (Warm-up)
+#> Chain 1:                0.441 seconds (Sampling)
+#> Chain 1:                0.885 seconds (Total)
 #> Chain 1: 
 #> Warning: The largest R-hat is NA, indicating chains have not mixed.
 #> Running the chains for more iterations may help. See
@@ -150,7 +150,7 @@ fit <- plglm(
 #>     ......................................................................................
 #>     . Method                         Time (sec)           Status                         . 
 #>     ......................................................................................
-#>     . ECR-ITERATIVE-1                0.088                Converged (2 iterations)       . 
+#>     . ECR-ITERATIVE-1                0.039                Converged (2 iterations)       . 
 #>     ......................................................................................
 #> 
 #>     Relabelling all methods according to method ECR-ITERATIVE-1 ... done!
@@ -159,7 +159,7 @@ fit <- plglm(
 #>     Retrieve the 1 best clusterings: [...]$clusters
 #>     Retrieve the 1 CPU times: [...]$timings
 #>     Retrieve the 1 X 1 similarity matrix: [...]$similarity
-#>     Label switching finished. Total time: 0.1 seconds. 
+#>     Label switching finished. Total time: 0 seconds. 
 
 pooled_fit <- mi_with(
   object = fit,
@@ -172,10 +172,10 @@ print(pooled_fit)
 #> Pooled regression results across posterior match classifications:
 #>   Retained imputations (m): 100 
 #> 
-#>                                 Estimate Std.Error    CI.lwr    CI.upr      df
-#> (Intercept)                      61.8577    4.1386   53.7386   69.9768 1299.23
-#> poly(unit_yob, 3, raw = TRUE)1  -44.2101   38.9003 -120.4969   32.0766 2117.52
-#> poly(unit_yob, 3, raw = TRUE)2   96.5541  117.8420 -134.9218  328.0301  549.50
-#> poly(unit_yob, 3, raw = TRUE)3  -28.3276   88.5326 -202.3964  145.7411  384.46
+#>                                 Estimate Std.Error    CI.lwr    CI.upr       df
+#> (Intercept)                      60.5635    4.0338   52.6564   68.4706 10215.19
+#> poly(unit_yob, 3, raw = TRUE)1  -34.0551   39.6120 -111.7044   43.5941  8369.02
+#> poly(unit_yob, 3, raw = TRUE)2   37.1261  113.1044 -184.7444  258.9967  1412.96
+#> poly(unit_yob, 3, raw = TRUE)3   21.1398   82.0336 -139.8523  182.1318   931.49
 # }
 ```

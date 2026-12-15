@@ -63,8 +63,8 @@ fit <- plsurvreg(
 #> 
 #> SAMPLING FOR MODEL 'survMixBayes_weibull' NOW (CHAIN 1).
 #> Chain 1: 
-#> Chain 1: Gradient evaluation took 9.9e-05 seconds
-#> Chain 1: 1000 transitions using 10 leapfrog steps per transition would take 0.99 seconds.
+#> Chain 1: Gradient evaluation took 4.8e-05 seconds
+#> Chain 1: 1000 transitions using 10 leapfrog steps per transition would take 0.48 seconds.
 #> Chain 1: Adjust your expectations accordingly!
 #> Chain 1: 
 #> Chain 1: 
@@ -89,11 +89,11 @@ fit <- plsurvreg(
 #> Chain 1: Iteration: 180 / 200 [ 90%]  (Sampling)
 #> Chain 1: Iteration: 200 / 200 [100%]  (Sampling)
 #> Chain 1: 
-#> Chain 1:  Elapsed Time: 0.758 seconds (Warm-up)
-#> Chain 1:                0.624 seconds (Sampling)
-#> Chain 1:                1.382 seconds (Total)
+#> Chain 1:  Elapsed Time: 0.302 seconds (Warm-up)
+#> Chain 1:                0.242 seconds (Sampling)
+#> Chain 1:                0.544 seconds (Total)
 #> Chain 1: 
-#> Warning: The largest R-hat is 1.29, indicating chains have not mixed.
+#> Warning: The largest R-hat is 1.12, indicating chains have not mixed.
 #> Running the chains for more iterations may help. See
 #> https://mc-stan.org/misc/warnings.html#r-hat
 #> Warning: Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
@@ -107,7 +107,7 @@ fit <- plsurvreg(
 #>     ......................................................................................
 #>     . Method                         Time (sec)           Status                         . 
 #>     ......................................................................................
-#>     . ECR-ITERATIVE-1                0.142                Converged (3 iterations)       . 
+#>     . ECR-ITERATIVE-1                0.049                Converged (2 iterations)       . 
 #>     ......................................................................................
 #> 
 #>     Relabelling all methods according to method ECR-ITERATIVE-1 ... done!
@@ -122,7 +122,7 @@ fit <- plsurvreg(
 vcov_mat <- vcov(fit)
 print(vcov_mat)
 #>             [,1]        [,2]
-#> [1,]  0.50706521 -0.02764885
-#> [2,] -0.02764885  0.07877154
+#> [1,]  0.45113593 -0.06139243
+#> [2,] -0.06139243  0.11428713
 # }
 ```

@@ -55,9 +55,9 @@ fit <- plglm(Weight ~ Height + Physhlth + Menthlth + Exerany,
 
 confint(fit)
 #>                     2.5 %      97.5 %
-#> (Intercept) -1.594774e+02 -78.3262026
-#> Height       5.121013e-01   0.6639389
-#> Physhlth     9.808049e-03   0.6347342
-#> Menthlth    -2.309497e-01   0.4939633
-#> Exerany     -8.562848e+00  -0.3385568
+#> (Intercept) -1.595359e+02 -78.2677513
+#> Height       5.119897e-01   0.6640505
+#> Physhlth     9.812377e-03   0.6347299
+#> Menthlth    -2.309570e-01   0.4939707
+#> Exerany     -8.562703e+00  -0.3387021
 ```

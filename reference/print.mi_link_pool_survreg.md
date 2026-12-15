@@ -65,8 +65,8 @@ fit <- plsurvreg(
 #> 
 #> SAMPLING FOR MODEL 'survMixBayes_weibull' NOW (CHAIN 1).
 #> Chain 1: 
-#> Chain 1: Gradient evaluation took 9.7e-05 seconds
-#> Chain 1: 1000 transitions using 10 leapfrog steps per transition would take 0.97 seconds.
+#> Chain 1: Gradient evaluation took 4.6e-05 seconds
+#> Chain 1: 1000 transitions using 10 leapfrog steps per transition would take 0.46 seconds.
 #> Chain 1: Adjust your expectations accordingly!
 #> Chain 1: 
 #> Chain 1: 
@@ -91,11 +91,11 @@ fit <- plsurvreg(
 #> Chain 1: Iteration: 180 / 200 [ 90%]  (Sampling)
 #> Chain 1: Iteration: 200 / 200 [100%]  (Sampling)
 #> Chain 1: 
-#> Chain 1:  Elapsed Time: 0.759 seconds (Warm-up)
-#> Chain 1:                0.625 seconds (Sampling)
-#> Chain 1:                1.384 seconds (Total)
+#> Chain 1:  Elapsed Time: 0.283 seconds (Warm-up)
+#> Chain 1:                0.226 seconds (Sampling)
+#> Chain 1:                0.509 seconds (Total)
 #> Chain 1: 
-#> Warning: The largest R-hat is 1.29, indicating chains have not mixed.
+#> Warning: The largest R-hat is 1.12, indicating chains have not mixed.
 #> Running the chains for more iterations may help. See
 #> https://mc-stan.org/misc/warnings.html#r-hat
 #> Warning: Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
@@ -109,7 +109,7 @@ fit <- plsurvreg(
 #>     ......................................................................................
 #>     . Method                         Time (sec)           Status                         . 
 #>     ......................................................................................
-#>     . ECR-ITERATIVE-1                0.147                Converged (3 iterations)       . 
+#>     . ECR-ITERATIVE-1                0.043                Converged (2 iterations)       . 
 #>     ......................................................................................
 #> 
 #>     Relabelling all methods according to method ECR-ITERATIVE-1 ... done!
@@ -118,7 +118,7 @@ fit <- plsurvreg(
 #>     Retrieve the 1 best clusterings: [...]$clusters
 #>     Retrieve the 1 CPU times: [...]$timings
 #>     Retrieve the 1 X 1 similarity matrix: [...]$similarity
-#>     Label switching finished. Total time: 0.2 seconds. 
+#>     Label switching finished. Total time: 0 seconds. 
 
 pooled_obj <- mi_with(
   object = fit,
@@ -133,6 +133,6 @@ print(pooled_obj, digits = 4)
 #>   Refit model: coxph
 #> 
 #>     Estimate Std.Error  CI.lwr  CI.upr    df
-#> trt  -0.9859    0.3951 -1.7644 -0.2073 223.4
+#> trt  -0.9253    0.5466 -2.0053  0.1548 149.9
 # }
 ```
