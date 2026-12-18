@@ -73,7 +73,7 @@ confint(fit)
 #> coef poly(unit_yob, 3, raw = TRUE)2  69.869166 159.938791
 #> coef poly(unit_yob, 3, raw = TRUE)3 -88.631137 -25.652062
 #> dispersion                          351.611444 394.611974
-#> m.coef (Intercept)                    1.385269  13.737984
-#> m.coef commf                        -12.298308  -1.164229
+#> m.coef (Intercept)                    1.385269  13.737983
+#> m.coef commf                        -12.298308  -1.164228
 #> m.coef comml                        -16.116897  -1.831290
 ```
